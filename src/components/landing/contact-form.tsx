@@ -18,9 +18,9 @@ import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 
 const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Invalid email address."),
-  message: z.string().min(10, "Message must be at least 10 characters.").max(500, "Message cannot exceed 500 characters."),
+  name: z.string().min(2, "Имя должно содержать не менее 2 символов."),
+  email: z.string().email("Неверный формат электронной почты."),
+  message: z.string().min(10, "Сообщение должно содержать не менее 10 символов.").max(500, "Сообщение не может превышать 500 символов."),
 });
 
 export function ContactForm() {
@@ -39,8 +39,8 @@ export function ContactForm() {
     await new Promise(resolve => setTimeout(resolve, 1000));
     console.log(values);
     toast({
-      title: "Message Sent!",
-      description: "Thanks for reaching out. We'll get back to you soon.",
+      title: "Сообщение отправлено!",
+      description: "Спасибо за ваше обращение. Мы скоро с вами свяжемся.",
       variant: "default",
     });
     form.reset();
@@ -54,9 +54,9 @@ export function ContactForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Full Name</FormLabel>
+              <FormLabel>Ваше имя</FormLabel>
               <FormControl>
-                <Input placeholder="John Doe" {...field} />
+                <Input placeholder="Иван Иванов" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -67,9 +67,9 @@ export function ContactForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email Address</FormLabel>
+              <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input type="email" placeholder="john.doe@example.com" {...field} />
+                <Input type="email" placeholder="ivan.ivanov@example.com" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -80,10 +80,10 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Your Message</FormLabel>
+              <FormLabel>Ваше сообщение</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Tell us how we can help you..."
+                  placeholder="Расскажите, как мы можем вам помочь..."
                   className="min-h-[120px]"
                   {...field}
                 />
@@ -96,10 +96,10 @@ export function ContactForm() {
           {form.formState.isSubmitting ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Sending...
+              Отправка...
             </>
           ) : (
-            "Send Message"
+            "Отправить сообщение"
           )}
         </Button>
       </form>

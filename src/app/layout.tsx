@@ -3,9 +3,9 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'ODO.UZ - Your Partner for Growth and Success',
-  description: "ODO.UZ provides top-tier business and technology solutions to help you succeed. Discover our services, meet our team, and let's build the future together.",
-  keywords: ['ODO.UZ', 'business solutions', 'technology', 'growth', 'success', 'Uzbekistan'],
+  title: 'ODO.UZ - Найдите проверенного специалиста',
+  description: "ODO.UZ - это сервис по поиску специалистов для решения бытовых задач в Узбекистане. Найдите барбера, няню, сантехника или строительную бригаду.",
+  keywords: ['одо уз', 'мастера в ташкенте', 'услуги в узбекистане', 'найти специалиста', 'барбер', 'няня', 'сантехник'],
 };
 
 export default function RootLayout({
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="ru" className="scroll-smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

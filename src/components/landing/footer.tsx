@@ -11,7 +11,7 @@ export function Footer() {
             <Logo />
           </Link>
           <p className="text-muted-foreground">
-            Driving growth and success through innovative solutions.
+            Сервис для поиска проверенных специалистов в Узбекистане.
           </p>
           <div className="flex gap-4">
             <Link href="#" aria-label="Twitter">
@@ -36,15 +36,15 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="font-headline font-semibold">About Us</h3>
+            <h3 className="font-headline font-semibold">О Нас</h3>
             <ul className="mt-4 space-y-2">
-              <li><Link href="#about" className="text-muted-foreground hover:text-primary">Our Story</Link></li>
+              <li><Link href="#about" className="text-muted-foreground hover:text-primary">Наша история</Link></li>
             </ul>
           </div>
           <div>
-            <h3 className="font-headline font-semibold">Contact</h3>
+            <h3 className="font-headline font-semibold">Контакты</h3>
             <ul className="mt-4 space-y-2">
-              <li><Link href="#contact" className="text-muted-foreground hover:text-primary">Get in Touch</Link></li>
+              <li><Link href="#contact" className="text-muted-foreground hover:text-primary">Связаться с нами</Link></li>
               <li><p className="text-muted-foreground">info@odo.uz</p></li>
               <li><p className="text-muted-foreground">+998 12 345 67 89</p></li>
             </ul>
@@ -53,7 +53,7 @@ export function Footer() {
       </div>
       <div className="container mx-auto mt-8 border-t pt-8 text-center">
         <p className="text-sm text-muted-foreground">
-          &copy; {new Date().getFullYear()} ODO.UZ. All rights reserved.
+          &copy; {new Date().getFullYear()} ODO.UZ. Все права защищены.
         </p>
       </div>
     </footer>

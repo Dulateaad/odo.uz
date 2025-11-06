@@ -8,9 +8,9 @@ import { Menu } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
 const navLinks = [
-  { href: '#home', label: 'Home' },
-  { href: '#about', label: 'About' },
-  { href: '#services', label: 'Services' },
+  { href: '#home', label: 'Главная' },
+  { href: '#about', label: 'О нас' },
+  { href: '#services', label: 'Услуги' },
 ];
 
 export function Header() {
@@ -48,13 +48,13 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-4">
           <Button asChild className="hidden md:flex">
-            <Link href="#contact">Contact Us</Link>
+            <Link href="#contact">Связаться с нами</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
                 <Menu className="h-6 w-6" />
-                <span className="sr-only">Toggle navigation menu</span>
+                <span className="sr-only">Открыть меню</span>
               </Button>
             </SheetTrigger>
             <SheetContent side="right">
@@ -75,7 +75,7 @@ export function Header() {
                   ))}
                 </nav>
                 <Button asChild>
-                  <Link href="#contact" onClick={() => setOpen(false)}>Contact Us</Link>
+                  <Link href="#contact" onClick={() => setOpen(false)}>Связаться с нами</Link>
                 </Button>
               </div>
             </SheetContent>

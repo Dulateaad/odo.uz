@@ -1,27 +1,17 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  Briefcase,
-  Users,
-  PenSquare,
   ArrowRight,
-  Code,
-  Megaphone,
-  Palette,
-  Quote,
-  MapPin,
-  Phone,
-  Mail,
   Scissors,
   Baby,
   Wrench,
   HardHat,
+  Mail,
+  Phone,
+  MapPin,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/components/ui/carousel';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Header } from '@/components/landing/header';
 import { Footer } from '@/components/landing/footer';
@@ -79,9 +69,6 @@ function AboutSection() {
           <p className="text-muted-foreground md:text-xl/relaxed">
             Our values—integrity, excellence, and partnership—are at the core of everything we do. We believe in building long-lasting relationships based on trust and mutual success.
           </p>
-          <Button asChild className="mt-4 w-fit">
-            <Link href="#team">Meet Our Team <ArrowRight className="ml-2 h-4 w-4" /></Link>
-          </Button>
         </div>
         <div className="relative h-80 w-full overflow-hidden rounded-lg shadow-lg">
           {aboutImage && (
@@ -136,158 +123,6 @@ function ServicesSection() {
   );
 }
 
-const teamMembers = [
-  { name: "Jane Doe", role: "CEO & Founder", imageId: "team-member-1" },
-  { name: "John Smith", role: "CTO", imageId: "team-member-2" },
-  { name: "Emily White", role: "Lead Designer", imageId: "team-member-3" },
-  { name: "Michael Brown", role: "Marketing Director", imageId: "team-member-4" },
-];
-
-function TeamSection() {
-  return (
-    <section id="team" className="w-full bg-background py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Meet Our Experts</h2>
-          <p className="mt-4 text-muted-foreground md:text-xl">
-            The talented individuals driving our success and yours.
-          </p>
-        </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {teamMembers.map((member) => {
-            const memberImage = PlaceHolderImages.find((img) => img.id === member.imageId);
-            return (
-              <Card key={member.name} className="overflow-hidden text-center">
-                <CardContent className="p-0">
-                  <div className="relative h-64 w-full">
-                    {memberImage && (
-                      <Image
-                        src={memberImage.imageUrl}
-                        alt={`Portrait of ${member.name}`}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={memberImage.imageHint}
-                      />
-                    )}
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-headline text-xl font-bold">{member.name}</h3>
-                    <p className="text-primary">{member.role}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const testimonials = [
-  { name: "Client A", company: "Tech Solutions Inc.", text: "ODO.UZ transformed our online presence. Their team is professional, creative, and delivered beyond our expectations. We've seen a significant increase in engagement since launching our new site.", avatar: "CA" },
-  { name: "Client B", company: "Innovate Co.", text: "The UI/UX design service was phenomenal. They took the time to understand our users and created an interface that is both beautiful and incredibly easy to use. Highly recommended!", avatar: "CB" },
-  { name: "Client C", company: "Market Leaders LLC", text: "Working with ODO.UZ on our digital marketing strategy was a game-changer. Their insights and execution have led to a substantial ROI. They are true partners in growth.", avatar: "CC" },
-];
-
-function TestimonialsSection() {
-  return (
-    <section id="testimonials" className="w-full bg-muted py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">What Our Clients Say</h2>
-          <p className="mt-4 text-muted-foreground md:text-xl">
-            Real stories from businesses we've helped succeed.
-          </p>
-        </div>
-        <Carousel className="mt-12" opts={{ loop: true }}>
-          <CarouselContent>
-            {testimonials.map((testimonial, index) => (
-              <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                <div className="p-4">
-                  <Card className="h-full">
-                    <CardContent className="flex h-full flex-col justify-between p-6">
-                      <Quote className="h-8 w-8 text-primary" />
-                      <p className="my-4 flex-grow text-muted-foreground">{testimonial.text}</p>
-                      <div className="flex items-center gap-4">
-                        <Avatar>
-                          <AvatarFallback>{testimonial.avatar}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <p className="font-semibold">{testimonial.name}</p>
-                          <p className="text-sm text-muted-foreground">{testimonial.company}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          <CarouselPrevious className="ml-12" />
-          <CarouselNext className="mr-12" />
-        </Carousel>
-      </div>
-    </section>
-  );
-}
-
-const blogPosts = [
-  { id: 1, title: "The Future of Web Design in 2024", category: "Design", imageId: "blog-post-1" },
-  { id: 2, title: "5 Marketing Trends to Watch This Year", category: "Marketing", imageId: "blog-post-2" },
-  { id: 3, title: "How to Build a Successful Business Strategy", category: "Business", imageId: "blog-post-3" },
-];
-
-function BlogSection() {
-  return (
-    <section id="blog" className="w-full bg-background py-16 md:py-24">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">From Our Blog</h2>
-          <p className="mt-4 text-muted-foreground md:text-xl">
-            Get the latest insights on technology, design, and business.
-          </p>
-        </div>
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {blogPosts.map((post) => {
-            const postImage = PlaceHolderImages.find((img) => img.id === post.imageId);
-            return (
-              <Card key={post.id} className="group overflow-hidden">
-                <CardHeader className="p-0">
-                  <Link href="#" className="block">
-                    <div className="relative h-60 w-full">
-                      {postImage && (
-                        <Image
-                          src={postImage.imageUrl}
-                          alt={`Blog post image for ${post.title}`}
-                          fill
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                          data-ai-hint={postImage.imageHint}
-                        />
-                      )}
-                    </div>
-                  </Link>
-                </CardHeader>
-                <CardContent className="p-6">
-                  <Badge variant="default" className="bg-accent text-accent-foreground hover:bg-accent/90">{post.category}</Badge>
-                  <CardTitle className="mt-4 font-headline text-xl">
-                    <Link href="#" className="hover:text-primary">{post.title}</Link>
-                  </CardTitle>
-                </CardContent>
-                <CardFooter>
-                  <Button asChild variant="link" className="p-0 text-primary">
-                    <Link href="#">Read More <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function ContactSection() {
   return (
     <section id="contact" className="w-full bg-muted py-16 md:py-24">
@@ -336,9 +171,6 @@ export default function Home() {
         <HeroSection />
         <AboutSection />
         <ServicesSection />
-        <TeamSection />
-        <TestimonialsSection />
-        <BlogSection />
         <ContactSection />
       </main>
       <Footer />

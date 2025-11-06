@@ -39,8 +39,6 @@ export function Footer() {
             <h3 className="font-headline font-semibold">About Us</h3>
             <ul className="mt-4 space-y-2">
               <li><Link href="#about" className="text-muted-foreground hover:text-primary">Our Story</Link></li>
-              <li><Link href="#team" className="text-muted-foreground hover:text-primary">Our Team</Link></li>
-              <li><Link href="#blog" className="text-muted-foreground hover:text-primary">Blog</Link></li>
             </ul>
           </div>
           <div>

@@ -12,6 +12,10 @@ import {
   MapPin,
   Phone,
   Mail,
+  Scissors,
+  Baby,
+  Wrench,
+  HardHat,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
@@ -96,10 +100,10 @@ function AboutSection() {
 }
 
 const services = [
-  { icon: Code, title: "Web Development", description: "Crafting responsive, high-performance websites that captivate your audience." },
-  { icon: Palette, title: "UI/UX Design", description: "Designing intuitive and beautiful user interfaces that provide a seamless user experience." },
-  { icon: Megaphone, title: "Digital Marketing", description: "Boosting your online presence and driving growth with data-driven marketing strategies." },
-  { icon: Briefcase, title: "Business Consulting", description: "Providing expert advice to optimize your operations and business strategy for success." },
+  { icon: Scissors, title: "Барберы", description: "Профессиональные барберы с выездом на дом." },
+  { icon: Baby, title: "Няни", description: "Опытные и заботливые няни для ваших детей." },
+  { icon: Wrench, title: "Мастера по дому", description: "Электрики, сантехники и мастера на все руки." },
+  { icon: HardHat, title: "Строительные бригады", description: "Комплексный ремонт и строительство от надежных команд." },
 ];
 
 function ServicesSection() {
@@ -107,9 +111,9 @@ function ServicesSection() {
     <section id="services" className="w-full bg-muted py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Our Services</h2>
+          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Наши Услуги</h2>
           <p className="mt-4 text-muted-foreground md:text-xl">
-            We offer a comprehensive suite of services to empower your business.
+            Мы предлагаем широкий спектр услуг для решения ваших бытовых задач.
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">

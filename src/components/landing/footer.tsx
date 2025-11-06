@@ -27,12 +27,12 @@ export function Footer() {
         </div>
         <div className="grid grid-cols-2 gap-8 md:col-span-2 md:grid-cols-3">
           <div>
-            <h3 className="font-headline font-semibold">Services</h3>
+            <h3 className="font-headline font-semibold">Услуги</h3>
             <ul className="mt-4 space-y-2">
-              <li><Link href="#services" className="text-muted-foreground hover:text-primary">Web Development</Link></li>
-              <li><Link href="#services" className="text-muted-foreground hover:text-primary">UI/UX Design</Link></li>
-              <li><Link href="#services" className="text-muted-foreground hover:text-primary">Digital Marketing</Link></li>
-              <li><Link href="#services" className="text-muted-foreground hover:text-primary">Business Consulting</Link></li>
+              <li><Link href="#services" className="text-muted-foreground hover:text-primary">Барберы</Link></li>
+              <li><Link href="#services" className="text-muted-foreground hover:text-primary">Няни</Link></li>
+              <li><Link href="#services" className="text-muted-foreground hover:text-primary">Мастера по дому</Link></li>
+              <li><Link href="#services" className="text-muted-foreground hover:text-primary">Строительные бригады</Link></li>
             </ul>
           </div>
           <div>

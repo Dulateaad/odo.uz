@@ -28,6 +28,12 @@ const nextConfig: NextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'quick-emerald-wkwtd0w7sm.edgeone.app',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };

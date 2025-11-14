@@ -1,10 +1,15 @@
-import { Mountain } from "lucide-react";
+import Image from 'next/image';
 
 export function Logo() {
   return (
-    <div className="flex items-center gap-2" >
-        <Mountain className="h-6 w-6 text-primary" />
-        <span className="font-headline text-xl font-bold">ODO.UZ</span>
+    <div className="flex items-center gap-2">
+      <Image
+        src="https://quick-emerald-wkwtd0w7sm.edgeone.app/photo_5242593676465212257_x.jpg"
+        alt="ODO.UZ Logo"
+        width={120}
+        height={40}
+        className="object-contain"
+      />
     </div>
   );
 }

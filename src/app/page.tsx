@@ -1,3 +1,4 @@
+'use client';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -15,9 +16,13 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Header } from '@/components/landing/header';
 import { Footer } from '@/components/landing/footer';
 import { ContactForm } from '@/components/landing/contact-form';
+import { useLanguage } from '@/context/language-context';
+import { translations } from '@/locales/translations';
 
 function HeroSection() {
   const heroImage = PlaceHolderImages.find((img) => img.id === 'hero');
+  const { language } = useLanguage();
+  const t = translations[language].hero;
 
   return (
     <section id="home" className="relative h-[calc(100vh-5rem)] w-full">
@@ -35,17 +40,17 @@ function HeroSection() {
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center text-white">
         <div className="container px-4 md:px-6">
           <h1 className="font-headline text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl">
-            Найдите проверенного специалиста
+            {t.title}
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg text-gray-200 md:text-xl">
-            ODO.UZ - ваш надежный помощник для решения бытовых и бизнес-задач в Узбекистане.
+            {t.subtitle}
           </p>
           <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-              <Link href="#services">Найти специалиста</Link>
+              <Link href="#services">{t.findSpecialist}</Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-black">
-              <Link href="#about">О сервисе</Link>
+              <Link href="#about">{t.aboutService}</Link>
             </Button>
           </div>
         </div>
@@ -56,17 +61,19 @@ function HeroSection() {
 
 function AboutSection() {
   const aboutImage = PlaceHolderImages.find((img) => img.id === 'about');
+  const { language } = useLanguage();
+  const t = translations[language].about;
 
   return (
     <section id="about" className="w-full bg-background py-16 md:py-24">
       <div className="container mx-auto grid items-center gap-8 px-4 md:grid-cols-2 md:gap-16 md:px-6">
         <div className="flex flex-col gap-4">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">О нас</h2>
+          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">{t.title}</h2>
           <p className="text-muted-foreground md:text-xl/relaxed">
-            ODO.UZ создан, чтобы помочь вам быстро и безопасно находить надежных исполнителей для любых задач — от ремонта до ухода за детьми.
+            {t.paragraph1}
           </p>
           <p className="text-muted-foreground md:text-xl/relaxed">
-            Наша миссия — сделать вашу жизнь проще, предоставляя удобный сервис и гарантируя качество услуг. Мы объединяем клиентов и проверенных специалистов.
+            {t.paragraph2}
           </p>
         </div>
         <div className="relative h-80 w-full overflow-hidden rounded-lg shadow-lg">
@@ -85,21 +92,25 @@ function AboutSection() {
   );
 }
 
-const services = [
-  { icon: Scissors, title: "Барберы", description: "Профессиональные барберы с выездом на дом." },
-  { icon: Baby, title: "Няни", description: "Опытные и заботливые няни для ваших детей." },
-  { icon: Wrench, title: "Мастера по дому", description: "Электрики, сантехники и мастера на все руки." },
-  { icon: HardHat, title: "Строительные бригады", description: "Комплексный ремонт и строительство от надежных команд." },
-];
+
 
 function ServicesSection() {
+  const { language } = useLanguage();
+  const t = translations[language].services;
+
+  const services = [
+    { icon: Scissors, title: t.barbers.title, description: t.barbers.description },
+    { icon: Baby, title: t.nannies.title, description: t.nannies.description },
+    { icon: Wrench, title: t.handymen.title, description: t.handymen.description },
+    { icon: HardHat, title: t.construction.title, description: t.construction.description },
+  ];
   return (
     <section id="services" className="w-full bg-muted py-16 md:py-24">
       <div className="container mx-auto px-4 md:px-6">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Наши Услуги</h2>
+          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">{t.title}</h2>
           <p className="mt-4 text-muted-foreground md:text-xl">
-            Мы предлагаем широкий спектр услуг для решения ваших бытовых задач.
+            {t.subtitle}
           </p>
         </div>
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -123,13 +134,15 @@ function ServicesSection() {
 }
 
 function ContactSection() {
+  const { language } = useLanguage();
+  const t = translations[language].contact;
   return (
     <section id="contact" className="w-full bg-background py-16 md:py-24">
       <div className="container mx-auto grid gap-12 px-4 md:grid-cols-2 md:px-6">
         <div className="flex flex-col justify-center gap-6">
-          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">Свяжитесь с нами</h2>
+          <h2 className="font-headline text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl">{t.title}</h2>
           <p className="max-w-md text-muted-foreground md:text-xl">
-            Есть вопросы или предложения? Мы всегда на связи. Заполните форму или используйте контактные данные ниже.
+            {t.subtitle}
           </p>
           <div className="space-y-4">
             <div className="flex items-center gap-4">
@@ -142,15 +155,15 @@ function ContactSection() {
             </div>
             <div className="flex items-center gap-4">
               <MapPin className="h-6 w-6 text-primary" />
-              <p className="text-lg">г. Ташкент, Узбекистан</p>
+              <p className="text-lg">{t.address}</p>
             </div>
           </div>
         </div>
         <div>
           <Card>
             <CardHeader>
-              <CardTitle className="font-headline">Отправьте нам сообщение</CardTitle>
-              <CardDescription>Мы ответим вам в ближайшее время.</CardDescription>
+              <CardTitle className="font-headline">{t.formTitle}</CardTitle>
+              <CardDescription>{t.formDescription}</CardDescription>
             </CardHeader>
             <CardContent>
               <ContactForm />

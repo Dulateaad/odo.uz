@@ -6,16 +6,21 @@ import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
 import { useState, useEffect } from 'react';
-
-const navLinks = [
-  { href: '#home', label: 'Главная' },
-  { href: '#about', label: 'О нас' },
-  { href: '#services', label: 'Услуги' },
-];
+import { useLanguage } from '@/context/language-context';
+import { translations } from '@/locales/translations';
+import { LanguageSwitcher } from '@/components/language-switcher';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { language } = useLanguage();
+  const t = translations[language].header;
+
+  const navLinks = [
+    { href: '#home', label: t.home },
+    { href: '#about', label: t.about },
+    { href: '#services', label: t.services },
+  ];
 
   useEffect(() => {
     const handleScroll = () => {
@@ -46,9 +51,10 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
           <Button asChild className="hidden md:flex">
-            <Link href="#contact">Связаться с нами</Link>
+            <Link href="#contact">{t.contact}</Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -75,7 +81,7 @@ export function Header() {
                   ))}
                 </nav>
                 <Button asChild>
-                  <Link href="#contact" onClick={() => setOpen(false)}>Связаться с нами</Link>
+                  <Link href="#contact" onClick={() => setOpen(false)}>{t.contact}</Link>
                 </Button>
               </div>
             </SheetContent>

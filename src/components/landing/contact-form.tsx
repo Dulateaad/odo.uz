@@ -16,15 +16,20 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
-
-const formSchema = z.object({
-  name: z.string().min(2, "Имя должно содержать не менее 2 символов."),
-  email: z.string().email("Неверный формат электронной почты."),
-  message: z.string().min(10, "Сообщение должно содержать не менее 10 символов.").max(500, "Сообщение не может превышать 500 символов."),
-});
+import { useLanguage } from "@/context/language-context";
+import { translations } from "@/locales/translations";
 
 export function ContactForm() {
   const { toast } = useToast();
+  const { language } = useLanguage();
+  const t = translations[language].contact;
+
+  const formSchema = z.object({
+    name: z.string().min(2, t.validation.name.min),
+    email: z.string().email(t.validation.email.invalid),
+    message: z.string().min(10, t.validation.message.min).max(500, t.validation.message.max),
+  });
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -39,8 +44,8 @@ export function ContactForm() {
     await new Promise(resolve => setTimeout(resolve, 1000));
     console.log(values);
     toast({
-      title: "Сообщение отправлено!",
-      description: "Спасибо за ваше обращение. Мы скоро с вами свяжемся.",
+      title: t.toast.success.title,
+      description: t.toast.success.description,
       variant: "default",
     });
     form.reset();
@@ -54,9 +59,9 @@ export function ContactForm() {
           name="name"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Ваше имя</FormLabel>
+              <FormLabel>{t.form.name}</FormLabel>
               <FormControl>
-                <Input placeholder="Иван Иванов" {...field} />
+                <Input placeholder={t.form.namePlaceholder} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -69,7 +74,7 @@ export function ContactForm() {
             <FormItem>
               <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input type="email" placeholder="ivan.ivanov@example.com" {...field} />
+                <Input type="email" placeholder={t.form.emailPlaceholder} {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -80,10 +85,10 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Ваше сообщение</FormLabel>
+              <FormLabel>{t.form.message}</FormLabel>
               <FormControl>
                 <Textarea
-                  placeholder="Расскажите, как мы можем вам помочь..."
+                  placeholder={t.form.messagePlaceholder}
                   className="min-h-[120px]"
                   {...field}
                 />
@@ -96,10 +101,10 @@ export function ContactForm() {
           {form.formState.isSubmitting ? (
             <>
               <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-              Отправка...
+              {t.form.sending}
             </>
           ) : (
-            "Отправить сообщение"
+            t.form.submit
           )}
         </Button>
       </form>

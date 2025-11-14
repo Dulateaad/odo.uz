@@ -10,7 +10,7 @@ import {
   MapPin,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Header } from '@/components/landing/header';
 import { Footer } from '@/components/landing/footer';
@@ -138,7 +138,7 @@ function ContactSection() {
             </div>
             <div className="flex items-center gap-4">
               <Phone className="h-6 w-6 text-primary" />
-              <p className="text-lg">+998 12 345 67 89</p>
+              <p className="text-lg">+998 88 000 37 59</p>
             </div>
             <div className="flex items-center gap-4">
               <MapPin className="h-6 w-6 text-primary" />

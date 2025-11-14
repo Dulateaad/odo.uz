@@ -46,7 +46,7 @@ export function Footer() {
             <ul className="mt-4 space-y-2">
               <li><Link href="#contact" className="text-muted-foreground hover:text-primary">Связаться с нами</Link></li>
               <li><p className="text-muted-foreground">info@odo.uz</p></li>
-              <li><p className="text-muted-foreground">+998 12 345 67 89</p></li>
+              <li><p className="text-muted-foreground">+998 88 000 37 59</p></li>
             </ul>
           </div>
         </div>

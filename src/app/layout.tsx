@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'ODO.UZ - Найдите проверенного специалиста',
   description: "ODO.UZ - это сервис по поиску специалистов для решения бытовых задач в Узбекистане. Найдите барбера, няню, сантехника или строительную бригаду.",
   keywords: ['одо уз', 'мастера в ташкенте', 'услуги в узбекистане', 'найти специалиста', 'барбер', 'няня', 'сантехник'],
+  verification: {
+    google: 'YOUR_GOOGLE_VERIFICATION_CODE',
+  },
 };
 
 export default function RootLayout({

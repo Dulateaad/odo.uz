@@ -1,0 +1,10 @@
+# See https://www.robotstxt.org/robotstxt.html for documentation on how to use the robots.txt file
+#
+# This file is used to prevent search engine bots from crawling certain parts of your site.
+# It is not a security measure. For that, you should use other methods.
+
+User-agent: *
+Disallow: /_next/
+Allow: /
+
+Sitemap: https://odo.uz/sitemap.xml

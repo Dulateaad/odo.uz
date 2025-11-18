@@ -4,16 +4,18 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu } from 'lucide-react';
+import { Menu, User } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/context/language-context';
 import { translations } from '@/locales/translations';
 import { LanguageSwitcher } from '@/components/language-switcher';
+import { useUser } from '@/firebase';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const { language } = useLanguage();
+  const { user, isUserLoading } = useUser();
   const t = translations[language].header;
 
   const navLinks = [
@@ -53,9 +55,18 @@ export function Header() {
         </nav>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
-          <Button asChild className="hidden md:flex">
-            <Link href="#contact">{t.contact}</Link>
-          </Button>
+           {isUserLoading ? null : user ? (
+             <Button asChild variant="ghost" size="icon">
+                <Link href="/profile">
+                  <User />
+                  <span className="sr-only">Профиль</span>
+                </Link>
+            </Button>
+           ) : (
+            <Button asChild className="hidden md:flex">
+              <Link href="/login">{t.contact}</Link>
+            </Button>
+           )}
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="md:hidden">
@@ -80,9 +91,15 @@ export function Header() {
                     </Link>
                   ))}
                 </nav>
-                <Button asChild>
-                  <Link href="#contact" onClick={() => setOpen(false)}>{t.contact}</Link>
-                </Button>
+                {isUserLoading ? null : user ? (
+                    <Button asChild>
+                        <Link href="/profile" onClick={() => setOpen(false)}>Профиль</Link>
+                    </Button>
+                ) : (
+                    <Button asChild>
+                        <Link href="/login" onClick={() => setOpen(false)}>{t.contact}</Link>
+                    </Button>
+                )}
               </div>
             </SheetContent>
           </Sheet>

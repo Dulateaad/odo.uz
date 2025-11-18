@@ -62,7 +62,7 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
   auth,
 }) => {
   const [userAuthState, setUserAuthState] = useState<UserAuthState>({
-    user: null,
+    user: auth.currentUser, // Initialize with current user
     isUserLoading: true, // Start loading until first auth event
     userError: null,
   });
@@ -74,7 +74,10 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
       return;
     }
 
-    setUserAuthState({ user: null, isUserLoading: true, userError: null }); // Reset on auth instance change
+    // Don't set loading to true here to avoid flicker if user is already available
+    if (userAuthState.isUserLoading) {
+      setUserAuthState({ user: auth.currentUser, isUserLoading: true, userError: null });
+    }
 
     const unsubscribe = onAuthStateChanged(
       auth,

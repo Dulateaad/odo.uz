@@ -63,8 +63,8 @@ export function Header() {
                 </Link>
             </Button>
            ) : (
-            <Button asChild className="hidden md:flex">
-              <Link href="/login">{t.contact}</Link>
+            <Button asChild>
+              <Link href="/login">{t.login}</Link>
             </Button>
            )}
           <Sheet open={open} onOpenChange={setOpen}>
@@ -97,7 +97,7 @@ export function Header() {
                     </Button>
                 ) : (
                     <Button asChild>
-                        <Link href="/login" onClick={() => setOpen(false)}>{t.contact}</Link>
+                        <Link href="/login" onClick={() => setOpen(false)}>{t.login}</Link>
                     </Button>
                 )}
               </div>

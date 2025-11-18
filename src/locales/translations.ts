@@ -6,6 +6,7 @@ export const translations = {
       about: 'О нас',
       services: 'Услуги',
       contact: 'Связаться с нами',
+      login: 'Войти',
     },
     hero: {
       title: 'Найдите проверенного специалиста',
@@ -85,6 +86,7 @@ export const translations = {
       about: 'About Us',
       services: 'Services',
       contact: 'Contact Us',
+      login: 'Login',
     },
     hero: {
       title: 'Find a Verified Specialist',
@@ -164,6 +166,7 @@ export const translations = {
       about: 'Biz haqimizda',
       services: 'Xizmatlar',
       contact: 'Biz bilan bog`lanish',
+      login: 'Kirish',
     },
     hero: {
       title: 'Tasdiqlangan mutaxassisni toping',

@@ -15,16 +15,25 @@ import { doc, serverTimestamp } from 'firebase/firestore';
 import { useRouter } from 'next/navigation';
 import { setDocumentNonBlocking } from '@/firebase/non-blocking-updates';
 
-
+// Updated regex to support Uzbekistan (+998) and Kazakhstan (+7) numbers
 const phoneSchema = z.object({
-  phone: z.string().regex(/^\+998 \d{2} \d{3} \d{2} \d{2}$/, 'Неверный формат номера. Пример: +998 90 123 45 67'),
+  phone: z.string().regex(
+    /^(\+998 \d{2} \d{3} \d{2} \d{2}|\+7 \d{3} \d{3} \d{2} \d{2})$/,
+    'Неверный формат номера. Пример: +998 90 123 45 67 или +7 777 123 45 67'
+  ),
 });
 
 const codeSchema = z.object({
   code: z.string().length(6, 'Код должен состоять из 6 цифр'),
 });
 
-export function PhoneSignIn() {
+type UserRole = 'client' | 'specialist';
+
+interface PhoneSignInProps {
+  role: UserRole;
+}
+
+export function PhoneSignIn({ role }: PhoneSignInProps) {
   const { toast } = useToast();
   const router = useRouter();
   const auth = useAuth();
@@ -119,7 +128,7 @@ export function PhoneSignIn() {
         setDocumentNonBlocking(userRef, {
             uid: user.uid,
             phoneNumber: user.phoneNumber,
-            role: 'client',
+            role: role, // Set role from props
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
             isBlocked: false,

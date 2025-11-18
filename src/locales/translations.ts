@@ -3,9 +3,8 @@ export const translations = {
   ru: {
     header: {
       home: 'Главная',
-      about: 'О нас',
-      services: 'Услуги',
-      contact: 'Связаться с нами',
+      orders: 'Заказы',
+      becomeSpecialist: 'Стать специалистом',
       login: 'Войти',
     },
     hero: {
@@ -83,9 +82,8 @@ export const translations = {
   en: {
     header: {
       home: 'Home',
-      about: 'About Us',
-      services: 'Services',
-      contact: 'Contact Us',
+      orders: 'Orders',
+      becomeSpecialist: 'Become a Specialist',
       login: 'Login',
     },
     hero: {
@@ -163,9 +161,8 @@ export const translations = {
   uz: {
     header: {
       home: 'Bosh sahifa',
-      about: 'Biz haqimizda',
-      services: 'Xizmatlar',
-      contact: 'Biz bilan bog`lanish',
+      orders: 'Buyurtmalar',
+      becomeSpecialist: 'Mutaxassis bo`lish',
       login: 'Kirish',
     },
     hero: {

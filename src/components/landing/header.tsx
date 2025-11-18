@@ -9,7 +9,7 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '@/context/language-context';
 import { translations } from '@/locales/translations';
 import { LanguageSwitcher } from '@/components/language-switcher';
-import { useUser } from '@/firebase';
+import { useUser } from '@/firebase/provider';
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -20,8 +20,8 @@ export function Header() {
 
   const navLinks = [
     { href: '/', label: t.home },
-    { href: '/orders', label: "Заказы" },
-    { href: '/become-specialist', label: "Стать специалистом" },
+    { href: '/orders', label: t.orders },
+    { href: '/specialist/welcome', label: t.becomeSpecialist },
   ];
 
   useEffect(() => {

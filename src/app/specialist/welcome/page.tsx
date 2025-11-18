@@ -57,7 +57,6 @@ export default function SpecialistWelcomePage() {
           </CardContent>
           <CardFooter className="flex-col gap-4">
             <Button className="w-full" size="lg" asChild>
-                {/* TODO: Implement OneID flow */}
               <Link href="/specialist/onboarding">
                 <LockKeyhole className="mr-2" />
                 Войти через OneID
@@ -65,7 +64,7 @@ export default function SpecialistWelcomePage() {
             </Button>
             <p className="text-sm text-muted-foreground">
               Уже зарегистрированы?{' '}
-              <Link href="/login?role=specialist" className="font-semibold text-primary hover:underline">
+              <Link href="/login" className="font-semibold text-primary hover:underline">
                 Войти в аккаунт
               </Link>
             </p>

@@ -1,0 +1,841 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the platform, either a client, specialist, or admin.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user entity."
+        },
+        "role": {
+          "type": "string",
+          "description": "The role of the user in the system (client, specialist, admin, moderator).",
+          "format": "string"
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "The user's phone number.",
+          "format": "string"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "URL of the user's profile photo.",
+          "format": "uri"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the user was last updated.",
+          "format": "date-time"
+        },
+        "isBlocked": {
+          "type": "boolean",
+          "description": "Indicates whether the user is blocked from accessing the system."
+        },
+        "addressIds": {
+          "type": "array",
+          "description": "References to Addresses. (Relationship: User 1:N Address)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "favoriteSpecialistIds": {
+          "type": "array",
+          "description": "References to Specialists. (Relationship: User N:N Specialist)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rating": {
+          "type": "number",
+          "description": "User's rating (only for specialists)."
+        },
+        "totalOrders": {
+          "type": "number",
+          "description": "Total number of orders placed by the user (only for clients)."
+        }
+      },
+      "required": [
+        "id",
+        "role",
+        "phoneNumber",
+        "firstName",
+        "lastName",
+        "createdAt",
+        "updatedAt",
+        "isBlocked"
+      ]
+    },
+    "Specialist": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Specialist",
+      "type": "object",
+      "description": "Represents a specialist providing services on the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the specialist entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:1 Specialist)"
+        },
+        "oneIdVerified": {
+          "type": "boolean",
+          "description": "Indicates whether the specialist is verified through OneID."
+        },
+        "oneIdData": {
+          "type": "string",
+          "description": "Data retrieved from OneID for verification purposes.",
+          "format": "string"
+        },
+        "categoryIds": {
+          "type": "array",
+          "description": "References to Categories. (Relationship: Specialist N:N Category)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the specialist's experience and skills."
+        },
+        "experience": {
+          "type": "string",
+          "description": "Details of the specialist's work experience."
+        },
+        "priceList": {
+          "type": "string",
+          "description": "Reference to PriceList. (Relationship: Specialist 1:N PriceList)",
+          "format": "string"
+        },
+        "portfolio": {
+          "type": "array",
+          "description": "Array of URLs for the specialist's portfolio photos.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "workSchedule": {
+          "type": "string",
+          "description": "JSON string representing the specialist's work schedule.",
+          "format": "string"
+        },
+        "serviceAreas": {
+          "type": "array",
+          "description": "Array of service area IDs where the specialist provides services.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isAvailable": {
+          "type": "boolean",
+          "description": "Indicates whether the specialist is currently available for orders."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the specialist's profile (pending, approved, rejected, blocked)."
+        },
+        "rating": {
+          "type": "number",
+          "description": "The specialist's average rating."
+        },
+        "totalReviews": {
+          "type": "number",
+          "description": "The total number of reviews for the specialist."
+        },
+        "totalOrders": {
+          "type": "number",
+          "description": "The total number of orders completed by the specialist."
+        },
+        "balance": {
+          "type": "number",
+          "description": "The specialist's current balance."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the specialist profile was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the specialist profile was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "oneIdVerified",
+        "description",
+        "experience",
+        "workSchedule",
+        "isAvailable",
+        "status",
+        "rating",
+        "totalReviews",
+        "totalOrders",
+        "balance",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Category",
+      "type": "object",
+      "description": "Represents a service category offered on the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the category entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Reference to CategoryNames. (Relationship: Category 1:1 CategoryNames)",
+          "format": "string"
+        },
+        "icon": {
+          "type": "string",
+          "description": "URL or name of the icon representing the category.",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of the category."
+        },
+        "isActive": {
+          "type": "boolean",
+          "description": "Indicates whether the category is currently active."
+        },
+        "order": {
+          "type": "number",
+          "description": "Order of the category for sorting purposes."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the category was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "icon",
+        "description",
+        "isActive",
+        "order",
+        "createdAt"
+      ]
+    },
+    "Order": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Order",
+      "type": "object",
+      "description": "Represents an order placed by a client for a specialist's service.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the order entity."
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Reference to User (client). (Relationship: User 1:N Order)"
+        },
+        "specialistId": {
+          "type": "string",
+          "description": "Reference to User (specialist). (Relationship: User 1:N Order)"
+        },
+        "categoryId": {
+          "type": "string",
+          "description": "Reference to Category. (Relationship: Category 1:N Order)"
+        },
+        "service": {
+          "type": "string",
+          "description": "JSON string representing the service details (id, name, price, duration).",
+          "format": "string"
+        },
+        "address": {
+          "type": "string",
+          "description": "JSON string representing the address details (address, latitude, longitude, details).",
+          "format": "string"
+        },
+        "scheduledDate": {
+          "type": "string",
+          "description": "Timestamp representing the scheduled date for the service.",
+          "format": "date-time"
+        },
+        "scheduledTime": {
+          "type": "string",
+          "description": "String representing the scheduled time for the service."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the order (pending, confirmed, in_progress, completed, cancelled)."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "The payment method used for the order (cash, online)."
+        },
+        "paymentStatus": {
+          "type": "string",
+          "description": "The payment status of the order (pending, paid, failed, refunded)."
+        },
+        "totalAmount": {
+          "type": "number",
+          "description": "The total amount for the order."
+        },
+        "platformFee": {
+          "type": "number",
+          "description": "The platform fee for the order."
+        },
+        "specialistAmount": {
+          "type": "number",
+          "description": "The amount paid to the specialist for the order."
+        },
+        "clientNotes": {
+          "type": "string",
+          "description": "Additional notes from the client for the order."
+        },
+        "cancellationReason": {
+          "type": "string",
+          "description": "Reason for cancellation, if the order is cancelled."
+        },
+        "cancelledBy": {
+          "type": "string",
+          "description": "Indicates who cancelled the order (client, specialist, admin)."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the order was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the order was last updated.",
+          "format": "date-time"
+        },
+        "startedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the order started.",
+          "format": "date-time"
+        },
+        "completedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the order was completed.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "clientId",
+        "specialistId",
+        "categoryId",
+        "service",
+        "address",
+        "scheduledDate",
+        "scheduledTime",
+        "status",
+        "paymentMethod",
+        "paymentStatus",
+        "totalAmount",
+        "platformFee",
+        "specialistAmount",
+        "clientNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Review": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Review",
+      "type": "object",
+      "description": "Represents a review given by a client for a specialist's service.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the review entity."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Reference to Order. (Relationship: Order 1:1 Review)"
+        },
+        "clientId": {
+          "type": "string",
+          "description": "Reference to User (client). (Relationship: User 1:N Review)"
+        },
+        "specialistId": {
+          "type": "string",
+          "description": "Reference to User (specialist). (Relationship: User 1:N Review)"
+        },
+        "rating": {
+          "type": "number",
+          "description": "The rating given by the client (1-5)."
+        },
+        "comment": {
+          "type": "string",
+          "description": "The comment given by the client."
+        },
+        "photos": {
+          "type": "array",
+          "description": "Array of URLs for the photos related to the review.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isRecommended": {
+          "type": "boolean",
+          "description": "Indicates whether the client recommends the specialist."
+        },
+        "specialistResponse": {
+          "type": "string",
+          "description": "The specialist's response to the review."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the review (pending, approved, rejected, hidden)."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the review was created.",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the review was last updated.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "clientId",
+        "specialistId",
+        "rating",
+        "comment",
+        "isRecommended",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Transaction",
+      "type": "object",
+      "description": "Represents a financial transaction on the platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the transaction entity."
+        },
+        "orderId": {
+          "type": "string",
+          "description": "Reference to Order. (Relationship: Order 1:N Transaction)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Transaction)"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of transaction (payment, refund, withdrawal)."
+        },
+        "method": {
+          "type": "string",
+          "description": "The payment method used for the transaction (cash, click)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of the transaction."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the transaction (pending, success, failed)."
+        },
+        "clickTransactionId": {
+          "type": "string",
+          "description": "The transaction ID from the Click payment system."
+        },
+        "metadata": {
+          "type": "string",
+          "description": "JSON string containing additional metadata for the transaction.",
+          "format": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the transaction was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "orderId",
+        "userId",
+        "type",
+        "method",
+        "amount",
+        "status",
+        "createdAt"
+      ]
+    },
+    "Notification": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Notification",
+      "type": "object",
+      "description": "Represents a notification sent to a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the notification entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Notification)"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of notification (order, payment, review, system)."
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the notification."
+        },
+        "body": {
+          "type": "string",
+          "description": "The body of the notification."
+        },
+        "data": {
+          "type": "string",
+          "description": "JSON string containing additional data for the notification.",
+          "format": "string"
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Indicates whether the notification has been read."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp indicating when the notification was created.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "type",
+        "title",
+        "body",
+        "data",
+        "isRead",
+        "createdAt"
+      ]
+    },
+    "Address": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Address",
+      "type": "object",
+      "description": "Represents a user address.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the address entity."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Address)"
+        },
+        "label": {
+          "type": "string",
+          "description": "The label of the address (e.g., Home, Work)."
+        },
+        "address": {
+          "type": "string",
+          "description": "The full address."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "The latitude of the address."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "The longitude of the address."
+        },
+        "details": {
+          "type": "string",
+          "description": "Additional details about the address (e.g., apartment number)."
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "address",
+        "latitude",
+        "longitude",
+        "details"
+      ]
+    },
+    "CategoryNames": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CategoryNames",
+      "type": "object",
+      "description": "Represents a Category Names in multiple languages.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the category name entity."
+        },
+        "ru": {
+          "type": "string",
+          "description": "Category name in Russian"
+        },
+        "uz": {
+          "type": "string",
+          "description": "Category name in Uzbek"
+        },
+        "en": {
+          "type": "string",
+          "description": "Category name in English"
+        }
+      },
+      "required": [
+        "id",
+        "ru",
+        "uz",
+        "en"
+      ]
+    },
+    "PriceList": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PriceList",
+      "type": "object",
+      "description": "Represents a Price List for a specialist.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the price list entity."
+        },
+        "specialistId": {
+          "type": "string",
+          "description": "Reference to Specialist. (Relationship: Specialist 1:N PriceList)"
+        },
+        "serviceName": {
+          "type": "string",
+          "description": "Service name"
+        },
+        "price": {
+          "type": "number",
+          "description": "Price of the serivce"
+        },
+        "duration": {
+          "type": "number",
+          "description": "Duration of the service"
+        }
+      },
+      "required": [
+        "id",
+        "serviceName",
+        "price",
+        "duration"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles.  The `userId` parameter corresponds to the Firebase Auth UID.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/addresses/{addressId}",
+        "definition": {
+          "entityName": "Address",
+          "schema": {
+            "$ref": "#/backend/entities/Address"
+          },
+          "description": "Stores user addresses. The `userId` parameter corresponds to the Firebase Auth UID.  Path-based ownership ensures only the user can manage their addresses.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The Firebase Auth UID of the user."
+            },
+            {
+              "name": "addressId",
+              "description": "The unique ID of the user's address."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/specialists/{specialistId}",
+        "definition": {
+          "entityName": "Specialist",
+          "schema": {
+            "$ref": "#/backend/entities/Specialist"
+          },
+          "description": "Stores specialist profiles. The `specialistId` parameter corresponds to the Firebase Auth UID.",
+          "params": [
+            {
+              "name": "specialistId",
+              "description": "The Firebase Auth UID of the specialist."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/categories/{categoryId}",
+        "definition": {
+          "entityName": "Category",
+          "schema": {
+            "$ref": "#/backend/entities/Category"
+          },
+          "description": "Stores service categories.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique ID of the category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/categories/{categoryId}/categoryNames/{categoryNamesId}",
+        "definition": {
+          "entityName": "CategoryNames",
+          "schema": {
+            "$ref": "#/backend/entities/CategoryNames"
+          },
+          "description": "Stores Category Names in multiple languages. The `categoryId` parameter is the Category ID.",
+          "params": [
+            {
+              "name": "categoryId",
+              "description": "The unique ID of the category."
+            },
+            {
+              "name": "categoryNamesId",
+              "description": "The unique ID of the category name."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/orders/{orderId}",
+        "definition": {
+          "entityName": "Order",
+          "schema": {
+            "$ref": "#/backend/entities/Order"
+          },
+          "description": "Stores order information. Includes denormalized `clientId`, `specialistId`, and `categoryId` for authorization independence.",
+          "params": [
+            {
+              "name": "orderId",
+              "description": "The unique ID of the order."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/reviews/{reviewId}",
+        "definition": {
+          "entityName": "Review",
+          "schema": {
+            "$ref": "#/backend/entities/Review"
+          },
+          "description": "Stores reviews for specialists. Includes denormalized `clientId` and `specialistId` for authorization independence.",
+          "params": [
+            {
+              "name": "reviewId",
+              "description": "The unique ID of the review."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/transactions/{transactionId}",
+        "definition": {
+          "entityName": "Transaction",
+          "schema": {
+            "$ref": "#/backend/entities/Transaction"
+          },
+          "description": "Stores transaction records.",
+          "params": [
+            {
+              "name": "transactionId",
+              "description": "The unique ID of the transaction."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/notifications/{notificationId}",
+        "definition": {
+          "entityName": "Notification",
+          "schema": {
+            "$ref": "#/backend/entities/Notification"
+          },
+          "description": "Stores user notifications.",
+          "params": [
+            {
+              "name": "notificationId",
+              "description": "The unique ID of the notification."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/specialists/{specialistId}/priceLists/{priceListId}",
+        "definition": {
+          "entityName": "PriceList",
+          "schema": {
+            "$ref": "#/backend/entities/PriceList"
+          },
+          "description": "Stores pricelists for specialists. Path based ownership.",
+          "params": [
+            {
+              "name": "specialistId",
+              "description": "The Firebase Auth UID of the specialist."
+            },
+            {
+              "name": "priceListId",
+              "description": "The unique ID of the price list."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to support a platform connecting clients with specialists for various home services. The design emphasizes authorization independence and simplifies security rules by denormalizing authorization data and segregating data based on access requirements.\n\n**Authorization Independence (CRITICAL):**\n\n*   The structure avoids hierarchical authorization dependencies (`get()`) by denormalizing relevant data.\n*   For example, access to `orders` subcollection depends on the `clientId` and `specialistId` fields within each `order` document, removing the need to fetch user roles for authorization.\n*   The `reviews` collection also stores both `clientId` and `specialistId`, ensuring authorization rules can be applied directly without accessing parent documents.\n\n**Clarity of Intent (Debuggability):**\n\n*   The structure uses explicit naming conventions (e.g., `userId`, `orderId`, `categoryId`) to make the purpose of each collection and document clear.\n*   Data types and descriptions are also provided for each field in schema definitions.\n\n**DBAC (No Custom Claims):**\n\n*   User roles (`client`, `specialist`, `admin`) are stored directly within the `users` collection.\n*   Authorization relies solely on `request.auth.uid` and the roles stored in the database, avoiding custom claims.\n\n**QAPs (Rules are not Filters):**\n\n*   The structure supports secure `list` operations by segregating data based on access needs and using appropriate data models.\n*   For example, listing orders for a specific client can be done securely by querying the `/orders` collection with a `where('clientId', '==', request.auth.uid)` clause.\n\n**Invariants:**\n\n*   The structure supports the integrity of ownership, timestamps, and denormalized data by using server-side timestamps and Cloud Functions to enforce data consistency.\n\n**Denormalization Strategy:**\n\n*   **Orders Collection:** Each document contains `clientId` and `specialistId` to allow direct authorization based on these fields. Also, denormalization of `categoryID` facilitates rules and indexing for more complex queries.\n*   **Reviews Collection:** Similar to orders, each review includes `clientId` and `specialistId` for authorization purposes. This enables direct validation of write requests against the authenticated user.\n\n**Structural Segregation:**\n\n*   User profiles are stored in the `/users` collection, with specialists also having profiles stored in the `/specialists` collection.\n*   This segregation allows for different security rules to be applied to each type of profile.\n\n**Access Modeling:**\n\n*   **Private Data:** User-specific data (addresses) are stored under `/users/{userId}/addresses/{addressId}`, ensuring path-based ownership.\n\nThis structure is designed to be scalable and maintainable, with clear and concise security rules that are easy to debug and understand."
+  }
+}

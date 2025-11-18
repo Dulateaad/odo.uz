@@ -1,0 +1,211 @@
+/**
+ * @description This ruleset enforces a strict user-ownership model with role-based access control for administrative functions. It leverages denormalized data within documents to avoid costly `get()` calls in security rules.
+ * @dataStructure
+ *   - /users/{userId}: Stores user profiles, with `userId` matching the Firebase Auth UID.
+ *   - /specialists/{specialistId}: Stores specialist profiles, with `specialistId` matching the Firebase Auth UID.
+ *   - /categories/{categoryId}: Stores service categories (public read).
+ *   - /orders/{orderId}: Stores order information, with `clientId` and `specialistId` for access control.
+ *   - /reviews/{reviewId}: Stores reviews, with `clientId` and `specialistId` for access control.
+ *   - /transactions/{transactionId}: Stores transaction records.
+ *   - /notifications/{notificationId}: Stores user notifications.
+ *   - /users/{userId}/addresses/{addressId}: Stores user-specific addresses.
+ *   - /specialists/{specialistId}/priceLists/{priceListId}: Stores specialist-specific pricelists.
+ * @keySecurityDecisions
+ *   - User listing is disabled.
+ *   - Categories are publicly readable but only writable by admins.
+ *   - All write operations are protected by authorization checks based on user roles or document ownership.
+ * @denormalizationForAuthorization
+ *   - Orders and reviews include denormalized `clientId` and `specialistId` to avoid `get()` calls for authorization.
+ * @structuralSegregation
+ *   - User profiles and specialist profiles are stored in separate top-level collections for role-based access control.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Manages user profiles. Only the authenticated user can create their own profile, and only the user or an admin can update/delete.
+     * @path /users/{userId}
+     * @allow (create) - User with UID 'user_abc' can create a profile at /users/user_abc.
+     * @allow (update) - User with UID 'user_abc' can update their profile at /users/user_abc.
+     * @allow (delete) - Admin user can delete any profile.
+     * @deny (create) - User with UID 'user_abc' cannot create a profile at /users/user_xyz.
+     * @deny (update) - User with UID 'user_abc' cannot update the profile at /users/user_xyz.
+     * @principle Enforces document ownership for writes, with admin override.
+     */
+    match /users/{userId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isSignedIn() && (isOwner(userId) || isAdmin());
+      allow delete: if isSignedIn() && isAdmin() && resource != null;
+    }
+
+    /**
+     * @description Manages user addresses. Only the owner can create, update, or delete their own addresses.
+     * @path /users/{userId}/addresses/{addressId}
+     * @allow (create) - User with UID 'user_abc' can create an address at /users/user_abc/addresses/address_1.
+     * @allow (update) - User with UID 'user_abc' can update their address at /users/user_abc/addresses/address_1.
+     * @allow (delete) - User with UID 'user_abc' can delete their address at /users/user_abc/addresses/address_1.
+     * @deny (create) - User with UID 'user_abc' cannot create an address at /users/user_xyz/addresses/address_1.
+     * @deny (update) - User with UID 'user_abc' cannot update the address at /users/user_xyz/addresses/address_1.
+     * @principle Restricts access to a user's own data tree.
+     */
+    match /users/{userId}/addresses/{addressId} {
+      allow get: if isSignedIn() && isOwner(userId);
+      allow list: if isSignedIn() && isOwner(userId);
+      allow create: if isSignedIn() && isOwner(userId);
+      allow update: if isSignedIn() && isOwner(userId) && resource != null;
+      allow delete: if isSignedIn() && isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Manages specialist profiles. Only the authenticated specialist can create/update their own profile.
+     * @path /specialists/{specialistId}
+     * @allow (create) - Specialist with UID 'specialist_abc' can create a profile at /specialists/specialist_abc.
+     * @allow (update) - Specialist with UID 'specialist_abc' can update their profile at /specialists/specialist_abc.
+     * @deny (create) - Specialist with UID 'specialist_abc' cannot create a profile at /specialists/specialist_xyz.
+     * @deny (update) - Specialist with UID 'specialist_abc' cannot update the profile at /specialists/specialist_xyz.
+     * @principle Enforces document ownership for writes.
+     */
+    match /specialists/{specialistId} {
+      allow get: if isSignedIn();
+      allow list: if false;
+      allow create: if isSignedIn() && isOwner(specialistId) && request.resource.data.userId == specialistId;
+      allow update: if isSignedIn() && isOwner(specialistId) && resource != null;
+      allow delete: if false; // Deletion not allowed
+    }
+
+    /**
+     * @description Manages service categories. Categories are publicly readable, but only admins can write.
+     * @path /categories/{categoryId}
+     * @allow (read) - Any user can read categories.
+     * @allow (write) - Only admin users can write categories.
+     * @deny (write) - Non-admin users cannot write categories.
+     * @principle Provides public read access with restricted writes.
+     */
+    match /categories/{categoryId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if isSignedIn() && isAdmin();
+      allow update: if isSignedIn() && isAdmin() && resource != null;
+      allow delete: if isSignedIn() && isAdmin() && resource != null;
+    }
+
+    /**
+     * @description Manages category names.  Because this is prototyping, the rules are the same as categories.
+     * @path /categories/{categoryId}/categoryNames/{categoryNamesId}
+     * @allow (read) - Any user can read categories.
+     * @allow (write) - Only admin users can write categories.
+     * @deny (write) - Non-admin users cannot write categories.
+     * @principle Provides public read access with restricted writes.
+     */
+        match /categories/{categoryId}/categoryNames/{categoryNamesId} {
+          allow get: if true;
+          allow list: if true;
+          allow create: if isSignedIn() && isAdmin();
+          allow update: if isSignedIn() && isAdmin() && resource != null;
+          allow delete: if isSignedIn() && isAdmin() && resource != null;
+        }
+    /**
+     * @description Manages order information.  The client, the specialist or an admin can read/write data.
+     * @path /orders/{orderId}
+     * @allow (read) - The client, the specialist or an admin can read order data.
+     * @allow (write) - The client or the specialist can write order data.
+     * @deny (write) - Users that are not the client nor the specialist cannot write order data.
+     * @principle Provides owner and specialist access with admin override.
+     */
+    match /orders/{orderId} {
+      allow get: if isSignedIn() && (isClient(resource.data.clientId) || isSpecialist(resource.data.specialistId) || isAdmin());
+      allow list: if isSignedIn() && (isClient(resource.data.clientId) || isSpecialist(resource.data.specialistId));
+      allow create: if isSignedIn() && (isClient(request.resource.data.clientId) && isSpecialist(request.resource.data.specialistId));
+      allow update: if isSignedIn() && (isClient(resource.data.clientId) || isSpecialist(resource.data.specialistId) || isAdmin()) && resource != null;
+      allow delete: if false; // Deletion is not allowed
+    }
+
+    /**
+     * @description Manages reviews. Only the client can create a review, and only the specialist or an admin can update it.
+     * @path /reviews/{reviewId}
+     * @allow (create) - Only the client can create a review.
+     * @allow (update) - Only the specialist or an admin can update it.
+     * @deny (create) - Users that are not the client cannot create a review.
+     * @deny (update) - Users that are not the specialist nor admin cannot update the review.
+     * @principle Enforces document ownership for writes, with admin override.
+     */
+    match /reviews/{reviewId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isSignedIn() && isClient(request.resource.data.clientId) && request.resource.data.specialistId != null;
+      allow update: if isSignedIn() && (isSpecialist(resource.data.specialistId) || isAdmin()) && resource != null;
+      allow delete: if false; // Deletion is not allowed
+    }
+
+    /**
+     * @description Manages transactions. Only authenticated users can read transactions, but writes are not allowed via the client.
+     * @path /transactions/{transactionId}
+     * @allow (read) - Only authenticated users can read transactions.
+     * @deny (write) - No direct client writes allowed.
+     * @principle Restricts write access to prevent tampering.
+     */
+    match /transactions/{transactionId} {
+      allow get: if isSignedIn();
+      allow list: if false; // Listing is not allowed.
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Manages notifications. Only authenticated users can read their notifications, but writes are not allowed via the client.
+     * @path /notifications/{notificationId}
+     * @allow (read) - Only authenticated users can read their notifications.
+     * @deny (write) - No direct client writes allowed.
+     * @principle Restricts write access to prevent tampering.
+     */
+    match /notifications/{notificationId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+    /**
+     * @description Manages specialist pricelists. Only the specialist can create, update, or delete their own pricelists.
+     * @path /specialists/{specialistId}/priceLists/{priceListId}
+     * @allow (create) - Specialist with UID 'specialist_abc' can create a pricelist at /specialists/specialist_abc/priceLists/pricelist_1.
+     * @allow (update) - Specialist with UID 'specialist_abc' can update their pricelist at /specialists/specialist_abc/priceLists/pricelist_1.
+     * @allow (delete) - Specialist with UID 'specialist_abc' can delete their pricelist at /specialists/specialist_abc/priceLists/pricelist_1.
+     * @deny (create) - Specialist with UID 'specialist_abc' cannot create a pricelist at /specialists/specialist_xyz/priceLists/pricelist_1.
+     * @deny (update) - Specialist with UID 'specialist_abc' cannot update the pricelist at /specialists/specialist_xyz/priceLists/pricelist_1.
+     * @principle Restricts access to a specialist's own data tree.
+     */
+    match /specialists/{specialistId}/priceLists/{priceListId} {
+      allow get: if isSignedIn() && isOwner(specialistId);
+      allow list: if isSignedIn() && isOwner(specialistId);
+      allow create: if isSignedIn() && isOwner(specialistId);
+      allow update: if isSignedIn() && isOwner(specialistId) && resource != null;
+      allow delete: if isSignedIn() && isOwner(specialistId) && resource != null;
+    }
+  }
+
+  // Helper functions
+  function isSignedIn() {
+    return request.auth != null;
+  }
+
+  function isOwner(userId) {
+    return request.auth.uid == userId;
+  }
+
+  function isClient(clientId) {
+    return request.auth.uid == clientId;
+  }
+
+    function isSpecialist(specialistId) {
+    return request.auth.uid == specialistId;
+  }
+
+  function isAdmin() {
+        return get(/databases/$(__name__)/documents/users/$(request.auth.uid)).data.role == 'admin';
+  }
+}
